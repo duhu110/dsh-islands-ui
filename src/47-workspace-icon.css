@@ -118,7 +118,7 @@ body[data-islands-ui] .isl-wsIconBrand {
   border-radius: 999px;
   background: var(--isl-surface-muted);
   color: var(--dsw-alias-label-tertiary);
-  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   line-height: 18px;
   letter-spacing: 0.01em;

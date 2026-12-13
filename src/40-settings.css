@@ -93,13 +93,12 @@ body[data-islands-ui] [data-islands-part~="settings-close"] {
    local class name: the plugin settings pages also ship `.card`/`.section`,
    and a broad match restyles their internals. */
 
-/* The general-page rows keep their separators but at island quietness. */
-body[data-islands-ui] [data-slot='settings.general.item'] > * {
+/* The general-page rows keep their separators but at island quietness. Since
+   0.2.3-alpha.2 a group renders `group outlet > item root > item outlet >
+   item root > row`, and the host draws the divider on the row itself; the
+   host still removes the divider of the final row. */
+body[data-islands-ui] [data-slot='settings.general.group'] > [data-slot-item] > [data-slot] > [data-slot-item] > :last-child {
   border-bottom-color: var(--isl-border-soft);
-}
-
-body[data-islands-ui] [data-slot='settings.general.item']:last-child > * {
-  border-bottom: 0;
 }
 
 /* Dialogs opened from settings (confirmations, pickers). */

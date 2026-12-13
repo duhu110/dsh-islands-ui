@@ -238,7 +238,7 @@ body[data-islands-ui] :focus-visible {
   border-radius: 4px;
   background: var(--isl-surface-muted);
   color: var(--dsw-alias-label-secondary);
-  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
 }
 
@@ -481,7 +481,7 @@ body[data-islands-ui] :focus-visible {
 }
 
 .isl-yieldToastAction {
-  border: 1px solid var(--dsw-alias-border-secondary, rgba(17, 24, 39, 0.16));
+  border: 1px solid var(--dsw-alias-border-l2, rgba(17, 24, 39, 0.16));
   background: transparent;
   color: var(--dsw-alias-label-primary, #1f2328);
 }

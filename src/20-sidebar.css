@@ -133,11 +133,6 @@ body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part
   background-clip: border-box;
 }
 
-body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part~="sidebar-collapsed"]) [data-islands-part~="panel-row"][data-islands-part~="panel-active"] {
-  background: var(--dsw-specific-sidebar-nav-item-active-accent);
-  color: var(--dsw-alias-state-business-primary);
-}
-
 /* The label leaves the visual rail but stays in the accessibility tree. */
 body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part~="sidebar-collapsed"]) [data-islands-part~="panel-title"] {
   position: absolute;
@@ -160,10 +155,6 @@ body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part
   overflow: hidden;
 }
 
-body[data-islands-ui] [data-islands-part~="region-area"] {
-  --dsh-session-list-edge-inset: 4px;
-}
-
 body[data-islands-ui] [data-islands-part~="section-header"] {
   padding-inline: 8px;
   margin-right: 0;
@@ -178,10 +169,6 @@ body[data-islands-ui] [data-islands-part~="section-label"] {
 
 body[data-islands-ui] [data-islands-part~="list"] {
   padding-bottom: 8px;
-}
-
-body[data-islands-ui] [data-islands-part~="list-fade"] {
-  background: linear-gradient(to bottom, transparent, var(--isl-surface));
 }
 
 body[data-islands-ui] [data-row-key^="session:"],
@@ -294,9 +281,10 @@ body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part
 
 /* Direct guests are flex items of that column. Cap their width so a guest with
    its own intrinsic width cannot push its siblings out of the island, and keep
-   their height: a guest taller than the seat should scroll, not be squashed. */
-body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part~="sidebar-collapsed"]) [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > *,
-body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part~="sidebar-collapsed"]) [data-islands-part~="footer-actions"] > * {
+   their height: a guest taller than the seat should scroll, not be squashed.
+   Since 0.2.3-alpha.2 each list occupant sits in a `display: contents`
+   `[data-slot-item]` row root between the outlet and the guest. */
+body[data-islands-ui] [data-islands-part~="sidebar-root"]:not([data-islands-part~="sidebar-collapsed"]) [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > * {
   min-width: 0;
   max-width: 100%;
   flex-shrink: 0;
@@ -472,12 +460,11 @@ body[data-islands-ui][data-islands-footer-empty] [data-islands-part~="sidebar-ro
    1.2.2 normalization stays here only: every top-level guest control becomes a
    36px tile and an icon-bearing control's text label moves to the accessible
    tree. The expanded footer above is a wide seat and must NOT inherit these
-   pixel rules. The host wraps every slot outlet in a `display: contents`
-   `[data-slot]` anchor, so each rule names the anchor path and the direct
-   child fallback. */
+   pixel rules. The host wraps the slot outlet in a `display: contents`
+   `[data-slot]` anchor and every list occupant in a `display: contents`
+   `[data-slot-item]` row root, so each rule names that path. */
 
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']),
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button']) {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']) {
   box-sizing: border-box !important;
   flex: none !important;
   align-items: center !important;
@@ -502,8 +489,7 @@ body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="si
    itself be a span and must stay visible). This is a visual hide rather than
    `display: none`, so a plugin without an aria-label keeps its accessible
    name. Controls with no icon keep their label and are clipped instead. */
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']):has(svg, img) > span:not(:has(*)),
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button']):has(svg, img) > span:not(:has(*)) {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']):has(svg, img) > span:not(:has(*)) {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -515,34 +501,28 @@ body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="si
 /* Guest tiles borrow the rail's interaction states. The background needs
    `!important` because plugins commonly write `background: transparent`
    inline, which would otherwise leave the tile with no feedback. */
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']):hover,
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button']):hover {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']):hover {
   background: var(--isl-hover) !important;
 }
 
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']):focus-visible,
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button']):focus-visible {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']):focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)) !important;
   outline-offset: 1px;
 }
 
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button'])[aria-pressed='true'],
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button'])[aria-expanded='true'],
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button'])[aria-pressed='true'],
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button'])[aria-expanded='true'] {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button'])[aria-pressed='true'],
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button'])[aria-expanded='true'] {
   background: var(--isl-active) !important;
 }
 
 /* A control that expands a panel in place must not clip that panel. The
    label is clipped by its own rule, so only the panel benefits. */
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button'])[aria-expanded='true'],
-body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button'])[aria-expanded='true'] {
+body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button'])[aria-expanded='true'] {
   overflow: visible !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']),
-  body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > :is(button, a, [role='button']) {
+  body[data-islands-ui] [data-islands-part~="sidebar-root"][data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']) {
     transition: none;
   }
 }

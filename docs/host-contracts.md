@@ -2,7 +2,7 @@
 
 Islands UI 不再把宿主构建输出的哈希类名写进样式表或 DOM 查询。依赖分成三层，顺序固定：
 
-1. **宿主契约**：`[data-slot="root"]`、`[data-slot="sidebar"]`、`[data-phase]`、`[data-conversation-scroll]`、`[data-composer-card]`、`[data-row-key^="session:"]`、`[data-shortcut-modal="settings"]` 等。属性与哈希无关，负责区域划分和主要定位。
+1. **宿主契约**：`[data-slot="root"]`、`[data-slot="sidebar"]`、`[data-slot-item]`、`[data-phase]`、`[data-conversation-scroll]`、`[data-composer-card]`、`[data-row-key^="session:"]`、`[data-shortcut-modal="settings"]` 等。属性与哈希无关，负责区域划分和主要定位。
 2. **皮肤部件**：`src/host/runtime.js` 读取宿主类名的本地名（`-l6A3q_root` → `root`），按区域查表，写成 `data-islands-part="sidebar-root sidebar-collapsed"`。样式只写 `[data-islands-part~="sidebar-root"]`，`~=` 是整词匹配。
 3. **宿主类名**：只在 `src/host/runtime.js` 的 `SIDEBAR_PARTS`、`HEADER_PARTS` 等表中出现，并且只写本地名。哈希段不进入任何选择器。
 
@@ -57,7 +57,7 @@ Islands UI 不再把宿主构建输出的哈希类名写进样式表或 DOM 查�
 
 `sidebar.footer.action` 是插件 footer 内容的共享槽位。islands-ui 把它从 48px 轨道挪到了**工作区岛底部**：宿主仍报告 `wide`（侧栏是展开态），而座位现在也确实是宽的（工作区列的宽度），所以宽栏插件不再需要挤进窄轨道。
 
-宿主结构是 `footArea > footerActions（sidebar.footer.action）+ settingsArea（sidebar.settings）`。展开态把 `foot-area` 设为 `display: contents`，让两个子项各占一个网格位：
+宿主结构是 `footArea > footerActions（sidebar.footer.action）+ settingsArea（sidebar.settings）`。`sidebar.footer.action` 是 list slot：0.2.3-alpha.2 起每个占用方外面多一层 `display: contents` 的 `[data-slot-item]` 行根，所以访客的路径是 `footer-actions > [data-slot="sidebar.footer.action"] > [data-slot-item] > 访客`。展开态把 `foot-area` 设为 `display: contents`，让两个子项各占一个网格位：
 
 - `settings-area`：`grid-area: 4 / 1 / 6 / 2`，跨 settings/footer 两行、底部对齐，留在 48px 轨道底部（账号 launcher 在这里；设置齿轮是皮肤自己的 `.isl-railSettings`，不在这个座位里；更新入口锚定在轨道脚注上方）；
   这是 48px 轨道列的脚注：账号是 36px 头像 tile，插件加到设置行里的入口由皮肤收成同一列 tile（`max-width:36px`、`flex-wrap:wrap`、`order:-1` 在账号上方；多图标组折成竖排胶囊，文字进无障碍树）。宿主仍报告 `wide=true`，这是有意的：皮肤不把插件的宽入口塞进更窄的座位，而是把入口折进轨道；需要宽内容的插件请用 `sidebar.footer.action`（工作区岛底部的宽座位）。
@@ -68,7 +68,7 @@ Islands UI 不再把宿主构建输出的哈希类名写进样式表或 DOM 查�
 **容器由皮肤负责**（`src/host/footer.js`）：
 
 - 高度：默认贴合内容（自然高度 = 20px 顶部留白 + 内容 + 8px 底部内距）。座位的 `min-height` 由皮肤发布为 `--isl-footer-min = min(200px, 内容自然高度)`（也受 45% 上限约束），所以短内容不会被撑到 200px，恢复的手动高度也不会裁掉后来变高的内容；拖拽下限使用同一个值。`max-height` 为 `min(800px, 侧栏高 45%)`，矮窗口时下限自动让位给上限，不会压垮工作区。拖动 handle 上方 5px 的独立拖动条可在范围内调整，调整值写入 `localStorage`（`dsh-islands-ui:footer`，带版本号），折叠/展开和下次打开窗口都按它恢复。旧版本写入的 200px 下限值（无法与“未拖拽”区分）在升级后一次性迁移为自适应；版本化之后的 200px 拖拽高度会保留。
-- 布局：footer 是 `flex-direction: column; flex-wrap: nowrap` 的纵向堆叠；直接访客 `min-width: 0; max-width: 100%; flex-shrink: 0`，横向溢出由座位裁掉。新增访客只会向下增加行，不会把原有内容横向挤出岛屿；内容超过座位高度时在内部纵向滚动，滚动条按左侧 rail 的方式隐藏。
+- 布局：footer 是 `flex-direction: column; flex-wrap: nowrap` 的纵向堆叠；访客（穿过 `[data-slot-item]` 行根选中）`min-width: 0; max-width: 100%; flex-shrink: 0`，横向溢出由座位裁掉。新增访客只会向下增加行，不会把原有内容横向挤出岛屿；内容超过座位高度时在内部纵向滚动，滚动条按左侧 rail 的方式隐藏。
 - 存储高度：内容不超过 200px 且存储值等于内容下限时按自适应处理（等价于贴合内容）；内容高于下限时，存储值在下限处保持固定高度并内部滚动，不会因为 `auto` 回弹到完整内容高度。内容只比固定高度多 16px 以内时按内容高度渲染，避免为一条缝隙显示滚动条。
 - handle 的 `aria-label` 跟随 `document.documentElement.lang`（zh → 底部栏，其他 → Footer），`aria-controls` 指向 footer 容器（无 id 时补 `isl-footer-seat`）；不设置 `title` 原生提示。
 - 折叠：底部 20px handle 条可点击收起/展开；收起时 footer 只保留这条，工作区恢复全高。默认展开。调整高度从 handle 上方 5px 的独立拖动条进行（悬停/拖动时显示强调色细条），按钮本身只负责点击，两者热区不重叠。
@@ -112,6 +112,7 @@ Islands UI 不再把宿主构建输出的哈希类名写进样式表或 DOM 查�
 - **改本地名**：部件写不上，对应规则安静地不生效；在 `src/host/runtime.js` 的对应区域表里改一行。
 - **改稳定契约**：改 `HOST` 里的字面量，并确认 `scripts/check-css.mjs` 仍通过。
 - **新增宿主部件**：在对应区域的 `parts` 表加一行本地名 → 部件名，在 CSS 里读新部件；`check:parts` 会拒绝“定义了没人读”的条目。
+- **list slot 加行根**（0.2.3-alpha.2 的 `[data-slot-item]`、hoc 的 `[data-slot-children]`、Factory 的 `[data-slot-factory]`）：这些元素都是 `display: contents`，不参与布局，但会打断直接子元素（`>`）与兄弟（`+`、`~`）选择器。跨槽位写结构选择器时把行根写进路径，并确认 `parentElement` 之类的遍历没有把它当成布局容器。
 
 ## 图标
 
@@ -131,7 +132,7 @@ Islands UI 不再把宿主构建输出的哈希类名写进样式表或 DOM 查�
 - 选择存在 `localStorage` 的 `dsh-islands-ui:workspace-icons`（工作区 id → Lucide 名称），只影响侧栏显示，不写 DSH 的工作区记录。
 - 默认值：所有工作区（含 DSH 的默认工作区）统一使用 `folder`。DSH 不向客户端暴露「哪个是默认工作区」，而仓库不按路径猜测（`.../deepseek-harness/default-workspace` 只是本机的目录习惯，用户并不都这样用），所以不做任何特判。新装（`dsh-islands-ui:workspace-icons-seen` 不存在）时首次拿到工作区列表会把所有现存工作区种成 `folder`；之后只给新出现的 id 补默认值。已有显式图标优先；「恢复默认」移除该工作区的条目、回到宿主原生文件夹。已见 id 集合持久化，避免用户重置后又被下一次列表刷新种上。
 - 右键菜单通过 `ctx.contextMenus.register({ target: 'workspace', order: 150 })` 贡献「更改图标…」，位于重命名与「在 Finder 中显示」之间；菜单图标是 `contextMenu.icon` 座位上按 key（`islands.workspaceIcon`）匹配的占位。
-- 弹窗标题旁的 `dsh-islands-ui` badge 是设置入口：点击先关闭选择器，再用 `openSettings({ section: 'Islands UI' })` 打开 DSH 设置并选中 Islands UI 分区；说明行是「图标来自Lucide」。
+- 弹窗标题旁的 `dsh-islands-ui-next` badge 是设置入口：点击先关闭选择器，再用 `openSettings({ section: 'Islands UI' })` 打开 DSH 设置并选中 Islands UI 分区；说明行是「图标来自Lucide」。
 - 设置页的「统一工作区图标」行把所有当前工作区改成 `folder`：目标集合取 `workspaces.list` 快照并合并已挂载的 `[data-row-key^="workspace:"]` 行；按钮始终可用。确认不是原生 `confirm`，而是锚定按钮的固定定位小浮层（位于设置面板 DOM 内，避免被 `overflow: hidden` 裁掉，也不触发宿主的「点外部关闭」）。
 - 有图标时行上写 `data-islands-workspace-icon`，控制器把一枚 Lucide `<svg data-islands-workspace-icon-glyph>` 追加到文件夹格；样式在皮肤开启时隐藏原生文件夹，皮肤关闭或让位时原生文件夹立即回来。
 - 控制器对同一行是幂等的，并用 `MutationObserver` 在 React 重渲染、行重挂载、部件补写和跨窗口存储变化后重绘。

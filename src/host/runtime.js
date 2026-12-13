@@ -63,6 +63,10 @@ export const HOST = Object.freeze({
  */
 export const HOST_ATTRIBUTES = Object.freeze([
   'data-slot',
+  // Row root the renderer puts around every winning component of a `list`
+  // slot (0.2.3-alpha.2). It is `display: contents`, so it never lays out,
+  // but it sits between the outlet and the occupant.
+  'data-slot-item',
   'data-phase',
   'data-collapsed',
   'data-conversation-scroll',
@@ -149,7 +153,6 @@ export const SIDEBAR_PARTS = {
   newSessionContent: 'new-session-content',
   panelList: 'panel-list',
   panelRow: 'panel-row',
-  panelActive: 'panel-active',
   panelEntryActive: 'panel-entry-active',
   panelTitle: 'panel-title',
   regionArea: 'region-area',
@@ -163,7 +166,6 @@ export const SIDEBAR_PARTS = {
   sectionHeader: 'section-header',
   sectionLabel: 'section-label',
   list: 'list',
-  fade: 'list-fade',
   searchExpanded: 'search-expanded',
   searchButton: 'search-button',
   treeBody: 'tree-body',

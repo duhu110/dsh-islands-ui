@@ -7,7 +7,7 @@
  * loader has no filesystem access, so the built client.js is self-contained.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-islands-ui',
+  id: 'dsh-islands-ui-next',
   factory(require) {
     const React = require('react');
     const ReactDOM = require('react-dom');
@@ -102,7 +102,7 @@ window.__ModuleLoader__.load({
         changeWorkspaceIcon: '更改图标…',
         iconDialogTitle: '工作区图标',
         iconDialogHint: '图标来自Lucide',
-        iconBrandAria: '打开 dsh-islands-ui 设置',
+        iconBrandAria: '打开 dsh-islands-ui-next 设置',
         iconSearch: '搜索图标…',
         iconNoResults: '没有匹配的图标',
         iconDefault: '默认',
@@ -171,6 +171,10 @@ window.__ModuleLoader__.load({
         updateFailedTasksChanged: '有新任务开始运行，请重新确认是否停止任务并更新。',
         updateFailedTasksUnavailable: '无法确认任务状态，请在工作区就绪后重试更新。',
         updateFailedFullscreen: '无法退出全屏，请退出全屏后重试更新。',
+        updateFailedConfiguration: '未能应用更新配置。请点击桌面更新入口查看原因。',
+        updateFailedDownloadSpace: '磁盘空间不足，无法下载更新。请释放空间后重试。',
+        updateFailedDownloadPermission: '无法写入更新文件，请检查目录权限后重试。',
+        updateFailedDownloadBusy: '更新文件正被占用，请关闭占用它的程序后重试。',
         updateFailedGeneric: '更新失败，请稍后重试。',
         updateConfigUnavailable: '配置不可用',
         updateConfigRead: '更新已暂停：无法读取配置文件',
@@ -224,7 +228,7 @@ window.__ModuleLoader__.load({
         changeWorkspaceIcon: 'Change icon…',
         iconDialogTitle: 'Workspace icon',
         iconDialogHint: 'Icons from Lucide',
-        iconBrandAria: 'Open dsh-islands-ui settings',
+        iconBrandAria: 'Open dsh-islands-ui-next settings',
         iconSearch: 'Search icons…',
         iconNoResults: 'No matching icons',
         iconDefault: 'Default',
@@ -293,6 +297,10 @@ window.__ModuleLoader__.load({
         updateFailedTasksChanged: 'New tasks have started. Confirm again to stop the tasks and update.',
         updateFailedTasksUnavailable: 'Task status is unavailable. Try updating again when the workspace is ready.',
         updateFailedFullscreen: 'Could not exit fullscreen. Exit fullscreen, then retry the update.',
+        updateFailedConfiguration: 'Could not apply update settings. Open the desktop update indicator for details.',
+        updateFailedDownloadSpace: 'Not enough disk space to download the update. Free up space, then retry.',
+        updateFailedDownloadPermission: 'Cannot write the update files. Check the folder permissions and retry.',
+        updateFailedDownloadBusy: 'An update file is in use. Close the program using it, then retry.',
         updateFailedGeneric: 'The update failed. Please try again later.',
         updateConfigUnavailable: 'Configuration unavailable',
         updateConfigRead: 'Updates paused: cannot read settings file',
@@ -1396,7 +1404,13 @@ window.__ModuleLoader__.load({
         // The rail is the navigation while the workspace is hidden: selecting
         // a destination opens the workspace on it, matching the host's rail.
         if (document.body.hasAttribute(WORKSPACE_ATTR)) toggleWorkspace();
-        layoutService?.selectPanel(id);
+        // `selectPanel` throws when the main key is not registered: a panel the
+        // rail lists but the shell has not mounted must not break the click.
+        try {
+          layoutService?.selectPanel(id);
+        } catch (error) {
+          console.warn('[islands-ui] selectPanel failed', id, error);
+        }
         // Panels that take over the center column without owning a `main` key
         // (task board, SSH, image studio …) cannot be closed by selecting the
         // conversation alone: they hear it through the activation event the
@@ -1776,9 +1790,13 @@ window.__ModuleLoader__.load({
     }
 
     const UPDATE_FAILURE_KEYS = {
+      configuration: 'updateFailedConfiguration',
       check: 'updateFailedCheck',
       'check-network': 'updateFailedCheckNetwork',
       download: 'updateFailedDownload',
+      'download-space': 'updateFailedDownloadSpace',
+      'download-permission': 'updateFailedDownloadPermission',
+      'download-busy': 'updateFailedDownloadBusy',
       'download-network': 'updateFailedDownloadNetwork',
       install: 'updateFailedInstall',
       'install-network': 'updateFailedInstallNetwork',
@@ -2708,7 +2726,7 @@ window.__ModuleLoader__.load({
                         openSettings({ section: 'Islands UI' });
                       },
                     },
-                    'dsh-islands-ui',
+                    'dsh-islands-ui-next',
                   ),
                 ),
                 h('div', { className: 'isl-wsIconHint' }, copy.iconDialogHint),
@@ -3636,8 +3654,8 @@ window.__ModuleLoader__.load({
 
         ctx.effect(() => {
           const tag = document.createElement('style');
-          tag.dataset.plugin = 'dsh-islands-ui';
-          tag.dataset.pluginCss = 'dsh-islands-ui/islands.css';
+          tag.dataset.plugin = 'dsh-islands-ui-next';
+          tag.dataset.pluginCss = 'dsh-islands-ui-next/islands.css';
           tag.textContent = CSS;
           styleTag = tag;
           document.head.appendChild(tag);

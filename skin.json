@@ -4,7 +4,7 @@
   "tagline": "浮岛式界面皮肤：圆角岛屿、常驻左侧栏、置顶聚合与可调强调色",
   "accent": "#4176e6",
   "bodyAttr": "data-islands-ui",
-  "package": "dsh-islands-ui",
+  "package": "dsh-islands-ui-next",
   "wiring": {
     "id": "islands-ui"
   }

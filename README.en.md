@@ -4,11 +4,11 @@
   <p><strong>A floating-island interface skin for DeepSeek Harness</strong></p>
   <p>Rounded islands · persistent rail · pinned-session shelf · adjustable accent</p>
   <p>
-    <a href="https://www.npmjs.com/package/dsh-islands-ui"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui?style=flat-square" /></a>
-    <a href="https://www.npmjs.com/package/dsh-islands-ui"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui?style=flat-square" /></a>
+    <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui-next?style=flat-square" /></a>
+    <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://github.com/DawnCHL/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DawnCHL%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
-    <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui?style=flat-square" /></a>
-    <img alt="DSH 0.2.2-rc.1–rc.3" src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.1%E2%80%93rc.3-4f7cff?style=flat-square" />
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui-next?style=flat-square" /></a>
+    <img alt="DSH 0.3.0-rc.1+" src="https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.1%2B-4f7cff?style=flat-square" />
     <img alt="Platform: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-4f7cff?style=flat-square" />
   </p>
 </div>
@@ -19,26 +19,28 @@
 
 Islands UI reorganizes the Harness three-column shell into a set of rounded islands floating on a solid canvas: a persistent icon rail, a separate workspace list, the conversation island, a right workbench and a bottom panel, separated by 5px canvas gaps and hairline borders. It does not touch sessions, settings or plugin logic — it only redraws the interface.
 
+> **Fork**: this repository is a fork of [DawnCHL/dsh-islands-ui](https://github.com/DawnCHL/dsh-islands-ui) (based on upstream 1.3.0), published as `dsh-islands-ui-next`. Upstream only supports DSH 0.2.2; this fork keeps the skin working on DSH 0.3.0 and adds features on top. The license and the original author's copyright notice are unchanged. Preferences reuse upstream's storage keys, so switching from upstream needs no reconfiguration.
+
 ---
 
 ## Install
 
 ```bash
 # Desktop profile (the default app profile)
-dsh plugin --profile desktop add dsh-islands-ui
+dsh plugin --profile desktop add dsh-islands-ui-next
 
 # Or the web profile used by a browser/remote setup
-dsh plugin --profile web add dsh-islands-ui
+dsh plugin --profile web add dsh-islands-ui-next
 ```
 
 Then refresh (`⌘R` / `Ctrl+R`). The skin is enabled by default. Turn it off at **Settings → Islands UI** to restore the stock appearance immediately; your preference and accent are kept.
 
-> Supports DeepSeek Harness `0.2.2-rc.1`, `0.2.2-rc.2` and `0.2.2-rc.3`; older versions do not load. If a DSH upgrade changes the interface structure, the skin may disable itself with a notice — update the plugin and refresh.
+> Supports DeepSeek Harness `0.3.0-rc.1` and later 0.3.x; older versions do not load. If a DSH upgrade changes the interface structure, the skin may disable itself with a notice — update the plugin and refresh.
 
 Offline or manual install from a local package:
 
 ```bash
-dsh plugin --profile desktop add ./dsh-islands-ui-<version>.tgz
+dsh plugin --profile desktop add ./dsh-islands-ui-next-<version>.tgz
 ```
 
 ### Update
@@ -48,7 +50,7 @@ Run the install command again, or update from the plugin store, then refresh. If
 ### Uninstall
 
 ```bash
-dsh plugin --profile desktop remove dsh-islands-ui
+dsh plugin --profile desktop remove dsh-islands-ui-next
 ```
 
 Refresh after uninstalling. Your skin preferences stay on this machine and are reused if you reinstall.
@@ -144,7 +146,7 @@ The master switch, accent, model-selector override, smooth-caret switch, pinned-
 
 **Nothing changed after install.**
 
-Check that the plugin is enabled in the current DSH profile and refresh (`⌘R` / `Ctrl+R`). If your DSH is older than `0.2.2-rc.1`, upgrade DSH first; you can also check the skin status in **Settings → Islands UI**.
+Check that the plugin is enabled in the current DSH profile and refresh (`⌘R` / `Ctrl+R`). If your DSH is older than `0.3.0-rc.1`, upgrade DSH first; you can also check the skin status in **Settings → Islands UI**.
 
 **Does it touch my sessions or settings?**
 
@@ -177,6 +179,6 @@ Windows is tested with the native title bar layout. Linux follows native window 
 
 ## License
 
-[MIT](LICENSE) © DawnCHL
+[MIT](LICENSE) © DawnCHL · this fork's changes are released under MIT as well
 
 <p align="center"><sub>Made for DeepSeek Harness · Islands UI</sub></p>

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+### Fork
+
+- 本仓库是 [DawnCHL/dsh-islands-ui](https://github.com/DawnCHL/dsh-islands-ui) 的 fork（基于上游 1.3.0），包名改为 `dsh-islands-ui-next`，以便与上游分开安装和发布。MIT 许可与原作者版权声明保持不变。
+- 本机偏好沿用上游的存储键（`dsh-islands-ui:*`），从上游切换过来不需要重新设置。
+
+### DSH 0.3.0 兼容
+
+- `engines.dsh` 由 `>=0.2.2-rc.1 <0.3.0-0` 改为 `>=0.3.0-rc.1 <0.4.0-0`：DSH 0.3.0-rc.1 起加载本包，0.2.x 不再支持。
+- list slot 的行根（0.2.3-alpha.2 起每个 list 占用方多一层 `display: contents` 的 `[data-slot-item]`）：
+  - 工作区底部 footer 的访客宽度约束、折叠轨道上的 36px 访客控件规则改为经过 `[data-slot-item]` 的路径。
+  - 设置 → 通用页的分隔线改为按新的「分组出口 > 行根 > 条目出口 > 行根 > 行」结构着色，并覆盖所有分组。
+- 宿主已不存在的本地类名从部件表移除：`panelActive`（选中态已由 `panelEntryActive` 承担）、`fade`（列表底部渐变已由侧栏 `scrollFade` 承担）。
+- 宿主不再定义的变量：`--dsw-alias-border-secondary` 改为 `--dsw-alias-border-l2`，`--dsw-font-mono` 改为 `--ds-font-family-code`；宿主不再读取的 `--dsh-session-list-edge-inset` 声明删除。
+- 桌面更新入口补齐 0.3.0 新增的失败类型文案（configuration、download-space、download-permission、download-busy），不再回退到通用文案。
+- 左侧栏 `selectPanel` 增加异常兜底：目标面板尚未注册时不再让点击抛错。
+
 ## 1.3.0 — 2026-11-30
 
 ### 工作区图标

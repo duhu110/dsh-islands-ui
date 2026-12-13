@@ -71,14 +71,14 @@ test('footer actions normalize guest controls into a rail tile', async () => {
   const css = await read('src/20-sidebar.css');
   const tile = rule(
     css,
-    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button'])`,
+    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button'])`,
     'width: 36px !important',
   );
-  // The host wraps every slot outlet in a display:contents anchor, so the
-  // guest is that anchor's child, not a direct child of footer-actions.
+  // The host wraps every slot outlet in a display:contents anchor and every
+  // list occupant in a display:contents row root, so the guest is the row
+  // root's child, not a direct child of footer-actions.
   assert.match(tile, /\[data-slot="sidebar\.footer\.action"\]/u);
-  // The raw direct-child path stays as a fallback for a shell without it.
-  assert.match(tile, /\[data-islands-part~="footer-actions"\] > :is\(button/u);
+  assert.match(tile, /\[data-slot="sidebar\.footer\.action"\] > \[data-slot-item\] > :is\(button/u);
   assert.match(tile, /box-sizing: border-box !important/u);
   assert.match(tile, /max-width: 36px !important/u);
   assert.match(tile, /max-height: 36px !important/u);
@@ -87,7 +87,7 @@ test('footer actions normalize guest controls into a rail tile', async () => {
 
   const label = rule(
     css,
-    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']):has(svg, img) > span:not(:has(*))`,
+    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']):has(svg, img) > span:not(:has(*))`,
     'clip: rect',
   );
   assert.match(label, /position: absolute !important/u);
@@ -97,7 +97,7 @@ test('footer actions normalize guest controls into a rail tile', async () => {
   // plain hover rule, so the guest states must be important too.
   const hover = rule(
     css,
-    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button']):hover,`,
+    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button']):hover`,
     'background',
   );
   assert.match(hover, /background: var\(--isl-hover\) !important/u);
@@ -137,7 +137,11 @@ test('the expanded footer is a wide seat at the bottom of the workspace', async 
   assert.doesNotMatch(seat, /border-top/u);
 
   // Direct guests are capped to the seat so none of them can widen it.
-  const guest = rule(css, `[data-islands-part~="footer-actions"] > *`, 'max-width: 100%');
+  const guest = rule(
+    css,
+    `[data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > *`,
+    'max-width: 100%',
+  );
   assert.match(guest, /min-width: 0/u);
   assert.match(guest, /max-width: 100%/u);
   // A tall guest scrolls instead of being squashed by a fixed seat height.
@@ -146,7 +150,7 @@ test('the expanded footer is a wide seat at the bottom of the workspace', async 
   // The 1.2.2 tile normalization is now the collapsed rail's contract only.
   const tile = rule(
     css,
-    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > :is(button, a, [role='button'])`,
+    `[data-islands-part~="sidebar-collapsed"] [data-islands-part~="footer-actions"] > [data-slot="sidebar.footer.action"] > [data-slot-item] > :is(button, a, [role='button'])`,
     'width: 36px !important',
   );
   assert.match(tile, /width: 36px !important/u);
