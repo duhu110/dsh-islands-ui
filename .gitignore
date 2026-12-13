@@ -2,6 +2,9 @@
 node_modules/
 *.tgz
 npm-debug.log*
+# A local npmrc may hold a publish token; it must never be committed.
+.npmrc
+release-notes.md
 promo/
 
 .debug/

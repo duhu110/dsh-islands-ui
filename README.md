@@ -4,6 +4,7 @@
   <p><strong>为 DeepSeek Harness 打造的浮岛式界面皮肤</strong></p>
   <p>圆角岛屿 · 常驻左侧栏 · 置顶聚合 · 可调强调色</p>
   <p>
+    <a href="https://github.com/duhu110/dsh-islands-ui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/duhu110/dsh-islands-ui/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://github.com/duhu110/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-duhu110%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>

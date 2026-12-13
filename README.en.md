@@ -4,6 +4,7 @@
   <p><strong>A floating-island interface skin for DeepSeek Harness</strong></p>
   <p>Rounded islands · persistent rail · pinned-session shelf · adjustable accent</p>
   <p>
+    <a href="https://github.com/duhu110/dsh-islands-ui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/duhu110/dsh-islands-ui/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://github.com/duhu110/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-duhu110%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>

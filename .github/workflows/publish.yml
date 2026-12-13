@@ -1,12 +1,16 @@
-# Publish dsh-islands-ui to npm via npm Trusted Publishing (OIDC).
+# Publish dsh-islands-ui-next to npm and create its GitHub release.
 #
-# No long-lived NPM_TOKEN is stored: the publish step exchanges this
-# workflow's OIDC token for a short-lived npm credential, and --provenance
-# signs the tarball with the same identity.
+# npm side: Trusted Publishing (OIDC). No long-lived NPM_TOKEN is stored: the
+# publish step exchanges this workflow's OIDC token for a short-lived npm
+# credential, and --provenance signs the tarball with the same identity. npm
+# accepts that only for a package that already exists and has this repository
+# and this file registered as its trusted publisher, so the very first version
+# is published by hand (docs/publishing.md, section 1.3).
 #
 # Trigger:
-#   - push a tag like v1.1.2 (must match package.json version)
-#   - or run the workflow manually once the version is ready
+#   - push a tag like v1.4.0 (must match package.json version)
+#   - or run the workflow manually, which only runs the checks (no tag, so no
+#     publish and no release): use it to dry-run the pipeline before tagging
 name: Publish
 
 on:
@@ -15,17 +19,18 @@ on:
     tags:
       - 'v*'
 
-permissions:
-  contents: read
-  id-token: write
-
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -37,12 +42,67 @@ jobs:
         run: npm run check
 
       - name: Verify tag matches package version
+        id: pkg
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          node -e "const p=require('./package.json'); const tag=process.env.GITHUB_REF_NAME; if (tag !== 'v'+p.version) { console.error('tag '+tag+' does not match package version v'+p.version); process.exit(1); }"
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match package version v$version" >&2
+            exit 1
+          fi
+          # Only a commit that is already on main may become a release.
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$(git rev-parse "$GITHUB_REF^{commit}")" origin/main
+
+      - name: Check whether this version is already on npm
+        id: registry
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if curl -fsS "https://registry.npmjs.org/${{ steps.pkg.outputs.name }}/${{ steps.pkg.outputs.version }}" > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "${{ steps.pkg.outputs.name }}@${{ steps.pkg.outputs.version }} is already on npm; skipping the publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v') && steps.registry.outputs.exists == 'false'
         # Trusted Publishing: npm exchanges the workflow's OIDC token for a
         # short-lived publish credential, so no long-lived NPM_TOKEN secret is
         # needed. `--provenance` signs the tarball with the same identity.
         run: npm publish --access public --provenance
+
+  release:
+    needs: publish
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Collect the release notes from the changelog
+        run: node scripts/release-notes.mjs > release-notes.md
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # A re-run after the first manual publish: refresh the notes only.
+            gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+            exit 0
+          fi
+          args=(--verify-tag --title "$GITHUB_REF_NAME" --notes-file release-notes.md)
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" "${args[@]}"
