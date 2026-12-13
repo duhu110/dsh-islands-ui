@@ -7,7 +7,7 @@
 | 1.x | ✅ |
 | < 1.0 | ❌ |
 
-The skin targets DeepSeek Harness `0.2.2-rc.1` and the `0.2.x` line declared in `engines.dsh` / `dsh.compatibility.dsh`.
+The skin targets DeepSeek Harness `0.3.0-rc.1` and the `0.3.x` line declared in `engines.dsh` / `dsh.compatibility.dsh`.
 
 ## Reporting a vulnerability
 
@@ -15,7 +15,7 @@ Please do **not** open a public issue for a security problem.
 
 Use GitHub's private vulnerability reporting:
 
-<https://github.com/DawnCHL/dsh-islands-ui/security/advisories/new>
+<https://github.com/duhu110/dsh-islands-ui/security/advisories/new>
 
 Include:
 

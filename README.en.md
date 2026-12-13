@@ -6,7 +6,7 @@
   <p>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui-next?style=flat-square" /></a>
-    <a href="https://github.com/DawnCHL/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DawnCHL%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
+    <a href="https://github.com/duhu110/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-duhu110%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui-next?style=flat-square" /></a>
     <img alt="DSH 0.3.0-rc.1+" src="https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.1%2B-4f7cff?style=flat-square" />
     <img alt="Platform: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-4f7cff?style=flat-square" />
@@ -172,10 +172,10 @@ Windows is tested with the native title bar layout. Linux follows native window 
 
 ## Feedback
 
-- Bugs or compatibility issues: [open an issue](https://github.com/DawnCHL/dsh-islands-ui/issues)
+- Bugs or compatibility issues: [open an issue](https://github.com/duhu110/dsh-islands-ui/issues)
 - Include your OS, DSH version, window size and a screenshot.
 - Feature requests are welcome in Issues too.
-- Security issues: do not open a public issue; report privately following [SECURITY.md](https://github.com/DawnCHL/dsh-islands-ui/blob/main/SECURITY.md).
+- Security issues: do not open a public issue; report privately following [SECURITY.md](https://github.com/duhu110/dsh-islands-ui/blob/main/SECURITY.md).
 
 ## License
 

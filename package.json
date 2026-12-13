@@ -11,12 +11,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DawnCHL/dsh-islands-ui.git"
+    "url": "git+https://github.com/duhu110/dsh-islands-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/DawnCHL/dsh-islands-ui/issues"
+    "url": "https://github.com/duhu110/dsh-islands-ui/issues"
   },
-  "homepage": "https://github.com/DawnCHL/dsh-islands-ui#readme",
+  "homepage": "https://github.com/duhu110/dsh-islands-ui#readme",
   "keywords": [
     "deepseek",
     "deepseek-harness",

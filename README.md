@@ -6,7 +6,7 @@
   <p>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="npm" src="https://img.shields.io/npm/v/dsh-islands-ui-next?style=flat-square" /></a>
     <a href="https://www.npmjs.com/package/dsh-islands-ui-next"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui-next?style=flat-square" /></a>
-    <a href="https://github.com/DawnCHL/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DawnCHL%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
+    <a href="https://github.com/duhu110/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-duhu110%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui-next?style=flat-square" /></a>
     <img alt="DSH 0.3.0-rc.1+" src="https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.1%2B-4f7cff?style=flat-square" />
     <img alt="Platform: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-3b3b3b?style=flat-square" />
@@ -185,10 +185,10 @@ Windows 已实测，使用原生标题栏布局；Linux 按原生窗口装饰适
 
 ## 反馈
 
-- 遇到 Bug 或兼容性问题：[提交 Issue](https://github.com/DawnCHL/dsh-islands-ui/issues)
+- 遇到 Bug 或兼容性问题：[提交 Issue](https://github.com/duhu110/dsh-islands-ui/issues)
 - 反馈时请附上系统版本、DSH 版本、窗口尺寸和截图。
 - 功能建议也欢迎在 Issues 中提出。
-- 安全漏洞：请不要开公开 Issue，按 [SECURITY.md](https://github.com/DawnCHL/dsh-islands-ui/blob/main/SECURITY.md) 私密报告。
+- 安全漏洞：请不要开公开 Issue，按 [SECURITY.md](https://github.com/duhu110/dsh-islands-ui/blob/main/SECURITY.md) 私密报告。
 
 ## License
 
